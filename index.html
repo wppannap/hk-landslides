@@ -1,208 +1,1134 @@
 <!DOCTYPE html>
+<!--
+  Asset cache-bust id: 20261129a
+  Bump this id (and every ?v= on local img/ paths) on each upload so GitHub Pages serves fresh files.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From One in Ten to One in Four: Landslides in Hong Kong</title>
-<meta name="description" content="Four decades of landslide records show Hong Kong's natural hillsides slipping from 10% to 25% of all slides.">
+<link rel="icon" href="data:,">
+<title>Forty Years of Hong Kong Landslides</title>
+<meta name="description" content="Landslide records from the 1980s to the 2020s show Hong Kong's natural hillsides slipping from 10% to 25% of all slides.">
 <style>
-:root{--ink:#1c1c1c;--mute:#666;--line:#d9d9d9;--clay:#b8683a;--clay-t:#97501f;--teal:#2f7586;--gold:#e6b92e;
---serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.2rem/1.75 var(--serif)}
-img{display:block;max-width:100%;height:auto}
-p{margin:0 0 1.3em}
-a{color:inherit}
-.txt{max-width:680px;margin:0 auto;padding:0 22px}
-.wide{max-width:1120px;margin:0 auto;padding:0 22px}
-.c{color:var(--clay-t)}.t{color:var(--teal)}
-.fine{font:400 .88rem/1.6 var(--sans);color:var(--mute)}
-
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);font:500 .85rem var(--sans)}
-nav .wide{display:flex;gap:26px;align-items:center;height:44px;overflow-x:auto;white-space:nowrap}
-nav b{margin-right:auto;font-weight:700}
-nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
-
-.hero{background:linear-gradient(rgba(12,20,24,.84),rgba(12,20,24,.93)),url(img/all.webp) center/cover;color:#fff;padding:14vh 0 10vh}
-h1{font:700 clamp(2.7rem,8vw,5.8rem)/1.05 var(--serif);margin:0 0 .35em;letter-spacing:-.02em}
-.dek{font:italic 400 clamp(1.2rem,2.6vw,1.6rem)/1.45 var(--serif);max-width:26em;margin:0 0 2rem;color:#e4e9ea}
-.by{font:400 .9rem/1.7 var(--sans);color:#aab7bb}
-
-.lead p:first-child::first-line{font-weight:700}
-.lead{padding:64px 0 8px}
-
-h2{font:700 clamp(1.9rem,4vw,2.7rem)/1.15 var(--serif);margin:0 0 .6em}
-.part{padding:88px 0 0}
-.part .no{font:400 1rem var(--sans);color:var(--mute);margin-bottom:.4rem;display:block}
-blockquote{margin:1.8em 0;padding:0 0 0 22px;border-left:3px solid var(--teal);font:italic 400 1.6rem/1.4 var(--serif)}
-blockquote cite{display:block;margin-top:.5em;font:400 .85rem var(--sans);color:var(--mute);font-style:normal}
-
-figure{margin:2.4rem 0 0}
-.fig-t{font:700 1.15rem/1.35 var(--sans);margin:0 0 .8rem}
-.panel{border:1px solid var(--line);padding:12px;background:#fff}
-figcaption{margin-top:.7rem}
-.legend{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:1.2rem;font:400 .95rem/1.5 var(--sans)}
-.legend ul{list-style:none;margin:0;padding:0}.legend li{margin:.25em 0;display:flex;gap:10px;align-items:center}
-.sw{width:14px;height:14px;border-radius:50%;flex:none}
-
-/* scrolly */
-.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:5vw;align-items:start;margin-top:1rem}
-.stage{position:sticky;top:60px;height:calc(100vh - 80px);display:flex;flex-direction:column;gap:10px;order:2}
-.rail{display:flex;gap:16px;font:500 .9rem var(--sans)}
-.rail button{all:unset;cursor:pointer;color:var(--mute);padding-bottom:2px;border-bottom:2px solid transparent}
-.rail button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.rail button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.frame{position:relative;flex:1;min-height:0;border:1px solid var(--line)}
-.frame img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;opacity:0;transition:opacity .4s}
-.frame img.on{opacity:1}
-.readout{font:400 .95rem/1.4 var(--sans)}
-.readout b{font:700 1.5rem var(--serif);margin-right:.4em}
-.bar{height:10px;background:var(--clay);margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .5s}
-.step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .35s}
-.step.on{opacity:1}
-.step h3{font:700 1.5rem/1.25 var(--serif);margin:0 0 .5em}
-.step:last-child{margin-bottom:8vh}
-
-/* stacked bars */
-.sb{display:grid;grid-template-columns:3.6em 1fr 8.5em;gap:12px;align-items:center;margin:0 0 10px;font:400 .9rem var(--sans)}
-.plot{position:relative;height:30px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%)}
-.plot span{position:absolute;top:4px;bottom:4px;left:0}
-.axis{display:grid;grid-template-columns:3.6em 1fr 8.5em;gap:12px;font:400 .8rem var(--sans);color:var(--mute)}
-.axis div{display:flex;justify-content:space-between}
-.axis div span{width:0;display:flex;justify-content:center}.axis div span:last-child{justify-content:flex-end}
-.note{margin-top:.9rem}
-
-.pts p{margin-bottom:1em}
-.pts strong{font-family:var(--sans);font-size:1.05rem}
-footer{margin-top:96px;padding:36px 0 64px;border-top:1px solid var(--line)}
-footer p{margin-bottom:.8em}
-
-@media(max-width:820px){
-  body{font-size:1.1rem}
-  .scrolly{grid-template-columns:1fr;gap:0}
-  .stage{order:0;top:44px;height:52vh;background:#fff;padding:8px 0;z-index:5}
-  .step{min-height:58vh}
-  .sb,.axis{grid-template-columns:3em 1fr 6.4em;gap:8px}
+/* Tokens: 8px spacing, dark surfaces only */
+:root{
+  --bg:#0d1317;
+  --bg-2:#10171c;
+  --ink:#efeae0;
+  --ink-mute:rgba(239,234,224,.64);
+  --line:rgba(239,234,224,.14);
+  --clay:#d97b48;
+  --teal:#4fb0c6;
+  --gold:#f2c14e;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --fs-label:.8125rem;
+  --fs-body:1.125rem;
+  --fs-h3:1.4rem;
+  --fs-h2:clamp(1.9rem,4vw,2.6rem);
+  --fs-h1:clamp(2.8rem,8.5vw,6rem);
+  --lh-body:1.7;
+  --measure:62ch;
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-6:48px; --sp-8:64px; --sp-12:96px;
+  --page-max:1100px;
+  --page-gutter:clamp(24px,5.5vw,68px);
+  --nav-h:48px;
+  --ring:var(--ink);
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + var(--sp-2));-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+p{margin:0 0 var(--sp-3)}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);scroll-margin-top:calc(var(--nav-h) + var(--sp-2))}
+h1{font-weight:700;font-size:var(--fs-h1);line-height:1.05;letter-spacing:-.02em}
+h2{font-weight:700;font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.01em;margin-bottom:var(--sp-3)}
+h3{font-weight:700;font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--sp-2)}
+.c{color:var(--clay)} .t{color:var(--teal)}
+.label,.fine,figcaption{font:400 var(--fs-label)/1.55 var(--sans);color:var(--ink-mute)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.skip{position:absolute;left:var(--sp-2);top:-80px;z-index:100;background:var(--bg-2);color:var(--ink);border:1px solid var(--teal);padding:var(--sp-1) var(--sp-2);font:600 var(--fs-label) var(--sans)}
+.skip:focus{top:var(--sp-1)}
+
+/* Page grid: one max-width wrapper, 8px vertical rhythm */
+.page{
+  width:100%;
+  max-width:calc(var(--page-max) + 2 * var(--page-gutter));
+  padding-inline:var(--page-gutter);
+  margin-inline:auto;
+  box-sizing:border-box;
+}
+.prose{max-width:var(--measure);text-align:left}
+.no{display:block;font:600 var(--fs-label)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:var(--sp-1)}
+.section,.hook,.footer{padding-block:var(--sp-8) var(--sp-12)}
+
+/* Nav: dark translucent, hidden until the opening ends */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  height:var(--nav-h);
+  background:rgba(13,19,23,.82);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font:500 var(--fs-label)/1 var(--sans);
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease;
+}
+.nav.is-on{opacity:1;pointer-events:auto}
+.nav .page{display:flex;gap:var(--sp-1);align-items:center;height:var(--nav-h);overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:none}
+.nav .page::-webkit-scrollbar{display:none}
+.nav .brand{margin-right:auto;flex:none;font-weight:700;text-decoration:none;display:flex;align-items:center;min-height:var(--nav-h);padding:0 var(--sp-2) 0 0;color:var(--ink);cursor:pointer}
+.nav .brand:hover,.nav .brand:focus-visible{color:var(--teal)}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:none}
+.nav a.link{display:flex;align-items:center;position:relative;min-height:var(--nav-h);padding:0 10px;text-decoration:none;color:var(--ink-mute);border-radius:2px;cursor:pointer}
+.nav a.link::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left}
+.nav a.link:hover,.nav a.link:focus-visible{color:var(--ink)}
+.nav a.link:hover::after,.nav a.link:focus-visible::after{transform:scaleX(.5)}
+.nav a.link:active{color:var(--teal)}
+.nav a.link[aria-current=true]{color:var(--ink);font-weight:700}
+.nav a.link[aria-current=true]::after{transform:scaleX(1)}
+@media (max-width:820px){
+  .nav .brand{display:none}
+  .nav ul{margin-inline:auto}
+  .nav a.link{padding-inline:7px}
+  .nav a.link::after{left:7px;right:7px}
+}
+
+/* Reading progress (restyled for dark; hidden with the nav) */
+.progress{position:fixed;z-index:15;right:6px;top:calc(var(--nav-h) + var(--sp-4));bottom:var(--sp-4);width:14px;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.nav.is-on ~ .progress{opacity:1}
+.progress svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.progress path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.progress .track{stroke:var(--line)}
+.progress .bar{stroke:var(--teal)}
+.progress .bar-wrap{clip-path:inset(0 0 var(--rest,100%) 0)}
+
+/* Cinematic opening */
+.open{height:220svh;background:var(--bg)}
+.open__sticky{
+  position:sticky;top:0;height:100svh;max-height:100svh;
+  display:grid;place-items:center;
+}
+@supports (height:100dvh){
+  .open__sticky{height:100dvh;max-height:100dvh}
+}
+.open__rain,.open__contours{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;opacity:var(--fx,0);
+}
+.open__contours{color:var(--line)}
+.open__title{position:relative;z-index:2;text-align:center}
+.open__title h1{
+  max-width:14em;margin-inline:auto;
+  opacity:var(--title-o,1);
+  transform:translateY(var(--title-y,0px));
+}
+.cue{
+  position:absolute;z-index:2;left:50%;bottom:var(--sp-6);transform:translateX(-50%);
+  font:500 var(--fs-label)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-mute);text-decoration:none;cursor:pointer;
+  opacity:var(--cue,1);
+}
+.cue:hover,.cue:focus-visible{color:var(--ink)}
+
+/* Prose, quote, type colour */
+.hook p:first-of-type::first-line{font-weight:700}
+.dek{font:italic 400 1.25rem/1.45 var(--serif);margin:0 0 var(--sp-3);max-width:34em}
+.byline{font:400 var(--fs-label)/1.7 var(--sans);color:var(--ink-mute);margin:0 0 var(--sp-6)}
+blockquote{margin:var(--sp-4) 0 var(--sp-6);padding:0 0 0 var(--sp-3);border-left:3px solid var(--teal);font:italic 400 clamp(1.5rem,2.6vw,1.9rem)/1.4 var(--serif);max-width:var(--measure)}
+blockquote p{margin:0}
+blockquote cite{display:block;margin-top:var(--sp-2);font:400 var(--fs-label)/1.5 var(--sans);color:var(--ink-mute);font-style:normal}
+
+.defs{margin:var(--sp-3) 0 var(--sp-4);display:grid;gap:var(--sp-2)}
+.defs div{display:grid;grid-template-columns:20px 1fr;gap:var(--sp-1) var(--sp-2);align-items:baseline}
+.defs dt{font-weight:700;grid-column:2}
+.defs dd{margin:0;grid-column:2}
+.defs i{grid-row:1;grid-column:1;align-self:center;width:14px;height:14px;border-radius:50%}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+
+.preview{margin:var(--sp-4) 0 0;max-width:var(--measure)}
+.preview h3{margin-bottom:var(--sp-1)}
+.preview .fine{margin:0 0 var(--sp-2)}
+.pv-row{display:grid;grid-template-columns:4.5em 1fr 3em;gap:var(--sp-2);align-items:center;font:600 var(--fs-label)/1 var(--sans);margin-bottom:var(--sp-2)}
+.pv-bar{display:flex;height:32px;background:var(--clay)}
+.pv-bar i{display:block;height:100%;width:var(--p);background:var(--teal)}
+.pv-row output{text-align:right;color:var(--teal)}
+.keyline{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin:0;padding:0;list-style:none;font:400 var(--fs-label)/1.5 var(--sans);color:var(--ink-mute)}
+.keyline li{display:flex;gap:var(--sp-1);align-items:center}
+
+/* Figures: readable on dark, no extra panels */
+figure{margin:0}
+.figure{margin-top:var(--sp-6)}
+.figure h3{max-width:34em}
+figcaption{margin-top:var(--sp-2)}
+figcaption a{color:var(--teal);text-underline-offset:3px;cursor:pointer}
+figcaption a:hover,figcaption a:focus-visible{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-6);align-items:center;margin-top:var(--sp-3);font:400 var(--fs-label)/1.5 var(--sans);color:var(--ink-mute)}
+.legend ul{list-style:none;margin:0;padding:0}.legend li{margin:4px 0;display:flex;gap:10px;align-items:center}
+
+.anno{position:relative;--gap:var(--sp-3);--cw:300px}
+.anno__box{position:relative}
+.anno__box>img{width:100%;height:auto}
+.ring{position:absolute;left:var(--x);top:var(--y);width:var(--w,28px);height:var(--h,28px);transform:translate(-50%,-50%);border:2px solid var(--ring);border-radius:50%;box-shadow:0 0 0 2px rgba(13,19,23,.75);pointer-events:none}
+.ring--box{transform:none;border-radius:4px}
+.ring[data-n]::after{content:attr(data-n);display:none;position:absolute;left:-12px;top:-12px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/20px var(--sans);text-align:center}
+.lead-v{position:absolute;background:var(--ink-mute);pointer-events:none;left:var(--x);margin-left:-1px;width:2px;top:calc(var(--y) + var(--r,14px));bottom:calc(-1 * var(--gap))}
+.lead-v--up{top:calc(-1 * var(--gap));bottom:calc(100% - var(--y))}
+.callout{font:400 var(--fs-label)/1.5 var(--sans);color:var(--ink);border-left:2px solid var(--teal);padding:2px 0 2px var(--sp-2);margin:0 0 var(--sp-2);max-width:42em}
+.callout p{margin:0}
+.callout__label{display:flex;align-items:center;gap:var(--sp-1);margin-bottom:4px;font:700 .8em/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
+.callout__n{display:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/20px var(--sans);text-align:center;letter-spacing:0}
+.callout .sw--gold{background:var(--gold);width:10px;height:10px}
+@media (min-width:1101px){
+  .anno--b{margin-bottom:var(--lane-b)}
+  .anno--t{margin-top:var(--lane-t)}
+  .anno__notes>.callout{position:absolute;width:var(--cw);margin:0;left:calc(var(--x) - 1px);top:calc(100% + var(--gap))}
+  .anno__notes>.callout--up{top:auto;bottom:calc(100% + var(--gap))}
+  .anno__notes>.callout--end{left:auto;right:calc(100% - var(--x) - 1px);border-left:0;padding-left:0;border-right:2px solid var(--teal);padding-right:var(--sp-2)}
+}
+@media (max-width:1100px){
+  .lead-v{display:none}
+  .ring[data-n]::after,.callout__n{display:block}
+  .anno__notes{margin-top:var(--sp-3)}
+  .anno__notes>.callout{margin:0 0 var(--sp-3)}
+}
+.zoom{white-space:nowrap}
+
+/* Dark-canvas treatment for Tableau exports (white paper → --bg) */
+.ink-map{background:var(--bg);isolation:isolate}
+.ink-map img{
+  filter:invert(1) hue-rotate(180deg) brightness(1.12) saturate(1.55);
+  mix-blend-mode:lighten;
+}
+
+/* Figure 1 showcase */
+.figure-showcase{margin-top:var(--sp-4);padding-block:var(--sp-6);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figure-showcase h3{margin-bottom:var(--sp-3)}
+.legend img{width:180px}
+
+/* Pinned five-decade scene */
+.decades{margin:0;padding:0}
+.decades-track{height:calc(100svh + 5 * 70svh)}
+.decades-sticky{
+  position:sticky;top:0;
+  height:100svh;max-height:100svh;
+  display:flex;flex-direction:column;min-height:0;
+}
+@supports (height:100dvh){
+  .decades-sticky{height:100dvh;max-height:100dvh}
+}
+.decades-inner{
+  flex:1;min-height:0;height:100%;
+  display:flex;flex-direction:column;
+  padding-top:var(--nav-h);padding-bottom:var(--sp-2);
+}
+.decades-head{flex:none;padding-top:var(--sp-2)}
+.decades-head h2{margin-bottom:var(--sp-1)}
+.decades-sub{margin:0 0 var(--sp-2);color:var(--ink-mute);font-size:var(--fs-body)}
+.decades-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);margin:0 0 var(--sp-2)}
+.hint{margin:0;font:500 var(--fs-label)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
+.ticks{display:flex;gap:4px;align-items:center;padding:0;margin:0}
+.ticks button{
+  width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  background:transparent;cursor:pointer;position:relative;flex:none;
+}
+.ticks button::after{
+  content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;
+  margin:-5px 0 0 -5px;border-radius:50%;background:var(--line);
+}
+.ticks button:hover::after{background:var(--ink-mute);transform:scale(1.25);transform-origin:center}
+.ticks button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ticks button[aria-current=true]::after{background:var(--ink);transform:scale(1.35);transform-origin:center}
+.decades-body{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template:"map copy" minmax(0,1fr) / minmax(0,1.15fr) minmax(0,.85fr);
+  gap:var(--sp-6);align-items:stretch;
+}
+.decades-stage{
+  grid-area:map;
+  position:relative;min-height:0;height:100%;
+  background:var(--bg);isolation:isolate;
+}
+.decades-copy{grid-area:copy;display:flex;flex-direction:column;min-height:0}
+.layer{position:absolute;inset:0;opacity:0;pointer-events:none}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.decade-texts{position:relative;flex:1;min-height:0;overflow:clip}
+.decade-copy{position:absolute;inset:0;opacity:0;transform:translateY(8px)}
+.decade-copy h3{margin-bottom:var(--sp-1)}
+.decade-copy p{margin:0 0 var(--sp-2)}
+.decade-copy .callout{margin-top:var(--sp-1)}
+.readout{flex:none;padding-top:var(--sp-2)}
+.readout .decade-label{display:block;font:700 var(--fs-h2)/1.1 var(--serif);margin:0 0 4px}
+.readout .count{font:400 var(--fs-body)/1.4 var(--sans);color:var(--ink-mute)}
+.readout .count b{font:700 1.15em var(--serif);color:var(--ink)}
+.share{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
+.share-bar{flex:1;height:8px;background:var(--clay)}
+.share-bar i{display:block;height:100%;width:0;background:var(--teal)}
+.share-pct{flex:none;font:600 var(--fs-label)/1 var(--sans);color:var(--teal);min-width:3.2em;text-align:right}
+@media (max-width:899px){
+  .decades-inner{padding-bottom:8px}
+  .decades-head{padding-top:4px}
+  .decades-head .no{margin-bottom:2px}
+  .decades-head h2{font-size:1.45rem;margin-bottom:2px}
+  .decades-sub{font-size:.95rem;margin-bottom:6px}
+  .decades-nav{gap:0 8px;margin-bottom:4px}
+  .decades-body{grid-template:"map" 36svh "copy" minmax(0,1fr) / minmax(0,1fr);gap:8px}
+  .decades-stage{height:36svh}
+  .decade-copy{font-size:.95rem;line-height:1.5}
+  .decade-copy h3{margin-bottom:4px}
+  .decade-copy p{margin-bottom:6px}
+  .readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:4px}
+  .readout .decade-label{font-size:var(--fs-h3);margin:0}
+  .share{flex:1 1 100%;margin-top:4px}
+}
+@media (max-width:360px){
+  .decades-head h2{font-size:1.3rem}
+  .decades-body{grid-template:"map" 32svh "copy" minmax(0,1fr) / minmax(0,1fr)}
+  .decades-stage{height:32svh}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:clip;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Figure 2 SVG */
+.fig2-legend{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin:0 0 var(--sp-3);padding:0;list-style:none;font:400 var(--fs-label)/1.4 var(--sans);color:var(--ink-mute)}
+.fig2-legend li{display:flex;align-items:center;gap:8px}
+.fig2-block{display:grid;grid-template-columns:1fr minmax(200px,260px);gap:var(--sp-4);align-items:center;margin:0 0 var(--sp-3)}
+.fig2-wrap{position:relative;min-width:0}
+.fig2-svg{display:block;width:100%;height:auto;overflow:visible}
+.fig2-so{position:relative;margin:0}
+.fig2-so::before{content:"";position:absolute;right:100%;top:1.15em;width:28px;height:1px;background:var(--teal);margin-right:2px}
+@media (max-width:800px){
+  .fig2-block{grid-template-columns:1fr}
+  .fig2-so::before{right:auto;left:0;top:-14px;width:1px;height:14px;margin:0}
+}
+.fig2-svg text{font-family:var(--sans);fill:var(--ink-mute);pointer-events:none}
+.fig2-svg .hit{fill:transparent}
+.fig2-svg .axis-title{fill:var(--ink-mute);font-size:11px}
+.fig2-svg .tick{fill:var(--ink-mute);font-size:11px}
+.fig2-svg .ylab{fill:var(--ink);font-size:12px;font-weight:600}
+.fig2-svg .share-lab{fill:var(--teal);font-size:12px;font-weight:600}
+.fig2-svg .grid{stroke:var(--line);stroke-width:1}
+.fig2-svg .anno-peak{fill:var(--ink-mute);font-size:11px;font-style:italic}
+.fig2-row{cursor:pointer;touch-action:manipulation}
+.fig2-wrap.is-hot .fig2-row{opacity:.45}
+.fig2-wrap.is-hot .fig2-row.is-on{opacity:1}
+.fig2-row:focus{outline:none}
+.fig2-row:focus-visible .hit{stroke:var(--teal);stroke-width:1.5}
+.fig2-note{margin:var(--sp-2) 0 var(--sp-3);font:400 var(--fs-label)/1.5 var(--sans);color:var(--ink-mute)}
+.tip{
+  position:fixed;z-index:30;min-width:180px;max-width:min(260px,calc(100vw - 24px));
+  background:rgba(16,23,28,.96);border:1px solid var(--line);color:var(--ink);
+  padding:10px 12px;font:400 var(--fs-label)/1.45 var(--sans);
+  pointer-events:none;opacity:0;visibility:hidden;
+}
+.tip.is-on{opacity:1;visibility:visible}
+.tip b{display:block;font:700 1.05em/1.3 var(--serif);margin-bottom:6px;color:var(--ink)}
+.tip span{display:block;color:var(--ink-mute)}
+.tip em{font-style:normal;color:var(--ink)}
+
+/* Lai Ping scale */
+.scale{
+  margin:var(--sp-6) 0;padding:var(--sp-3) var(--sp-4);
+  background:var(--bg-2);border:1px solid var(--line);
+  display:grid;grid-template-columns:auto 1fr;gap:var(--sp-4);align-items:center;
+}
+.scale svg{display:block}
+.scale p{margin:0;font:400 var(--fs-label)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.scale strong{display:block;font:700 var(--fs-body)/1.3 var(--serif);margin-bottom:6px}
+@media (max-width:600px){.scale{grid-template-columns:1fr;gap:var(--sp-2)}}
+
+/* Three-card takeaways */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin:0 0 var(--sp-6);
+  opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0)) * 12px))}
+.card{background:var(--bg-2);border:1px solid var(--line);padding:var(--sp-3);display:flex;flex-direction:column;height:100%;box-shadow:inset 0 2px 0 var(--card-rule,var(--line))}
+.card--1{--card-rule:var(--teal)}
+.card--2{--card-rule:var(--ink)}
+.card--3{--card-rule:var(--gold)}
+.card:hover,.card:focus-within{border-color:rgba(239,234,224,.42)}
+.card__n{font:400 4rem/.85 var(--serif);color:var(--ink-mute);margin:0 0 var(--sp-2)}
+.card p{margin:0;color:var(--ink)}
+.card strong{display:block;font:700 1.05em/1.35 var(--sans);margin-bottom:6px;color:var(--ink)}
+@media (max-width:800px){.cards{grid-template-columns:1fr}.card__n{font-size:3rem}}
+.actions{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;gap:var(--sp-3)}
+.actions li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:var(--sp-2)}
+.actions li::before{content:counter(a);width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font:700 var(--fs-label)/28px var(--sans);text-align:center;color:var(--ink-mute)}
+.actions strong{display:block;font-family:var(--sans);font-size:1.05em;line-height:1.4;margin-bottom:4px}
+.actions p{margin:0;color:var(--ink-mute)}
+.limits{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-3)}
+.limits li{padding-left:var(--sp-3);position:relative}
+.limits li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:2px;background:var(--line)}
+.limits strong{font-family:var(--sans);font-size:1.05em}
+
+.footer h2{margin-bottom:var(--sp-3)}
+.footer h3{margin:var(--sp-4) 0 var(--sp-1)}
+.footer p,.footer li{font:400 var(--fs-label)/1.65 var(--sans);margin:0 0 var(--sp-1);color:var(--ink-mute)}
+.footer ul{margin:0;padding-left:1.2em}
+.footer .back{display:inline-block;margin-top:var(--sp-4);padding:var(--sp-1) 0;color:var(--ink);font:600 var(--fs-label) var(--sans);text-underline-offset:3px;cursor:pointer}
+.footer .back:hover,.footer .back:focus-visible{color:var(--teal)}
+
+/* Reduced motion: static final states, no rain, no fades */
+@media (prefers-reduced-motion:reduce){
+  .open{height:100svh}
+  .open__sticky{position:relative;height:100svh;max-height:100svh}
+  .open__title h1{opacity:1;transform:none}
+  .open__rain{display:none}
+  .open__contours{opacity:.45}
+  .nav,.progress{opacity:1;pointer-events:auto;transition:none}
+  .cue{opacity:.7}
+  .nav a.link::after,.nav,.progress{transition:none}
+  .layer,.decade-copy{transform:none}
+  .cards{opacity:1;transform:none}
+  .ticks button::after,.ticks button:hover::after,.ticks button[aria-current=true]::after{transform:none}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wide"><b>Hong Kong landslides</b>
-<a href="#hills">The Hills</a><a href="#decades">The Decades</a><a href="#shift">The Shift</a></div></nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero"><div class="wide">
-  <h1>Forty Years of<br>Hong Kong Landslides</h1>
-</div></header>
+<nav class="nav" aria-label="Sections">
+  <div class="page">
+    <a class="brand" href="#top">Hong Kong landslides</a>
+    <ul>
+      <li><a class="link" href="#hills">Hills</a></li>
+      <li><a class="link" href="#shift">The shift</a></li>
+      <li><a class="link" href="#decades">Decades</a></li>
+      <li><a class="link" href="#record">The record</a></li>
+      <li><a class="link" href="#means">What it means</a></li>
+      <li><a class="link" href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
 
-<section class="lead txt">
-  <p>On 18 June 1972, a rainstorm caused two landslides and killed 71 people in Sau Mau Ping and 67 more on Po Shan Road, respectively. Four years later, hillsides at Sau Mau Ping slid again, killing 18 people.</p>
-  <p>In 1977, the Hong Kong government built the Geotechnical Engineering Office (GEO) to ensure the safety of hillslopes.</p>
-  <p>Hong Kong is known as mountainous, with little flat land. We want to know whether man-made hillslopes or natural ones fail more frequently.</p>
-  <p>It is found that the failure of natural hillsides is around a quarter of all slides, and this ratio was 1/10 in the past.</p>
+<div class="progress" aria-hidden="true">
+  <svg viewBox="0 0 20 100" preserveAspectRatio="none"><path class="track" d="M10 0 L5 12 L13 28 L7 44 L14 60 L6 78 L12 90 L10 100"/></svg>
+  <svg class="bar-wrap" id="pbar" viewBox="0 0 20 100" preserveAspectRatio="none"><path class="bar" d="M10 0 L5 12 L13 28 L7 44 L14 60 L6 78 L12 90 L10 100"/></svg>
+</div>
+
+<!-- D. Cinematic opening -->
+<header class="open" id="top">
+  <div class="open__sticky">
+    <canvas class="open__rain" id="rain" aria-hidden="true"></canvas>
+    <svg class="open__contours" id="contours" aria-hidden="true"></svg>
+    <div class="page open__title">
+      <h1>Forty Years of Hong Kong Landslides</h1>
+    </div>
+    <a class="cue" href="#hook">Scroll</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hook" id="hook">
+  <div class="page">
+    <div class="prose">
+      <p class="dek">Landslide records from the 1980s to the 2020s show Hong Kong’s natural hillsides slipping from 10% to 25% of all slides.</p>
+      <!-- TODO: add your name to the byline (e.g. "By Your Name") -->
+      <p class="byline">A data story on Hong Kong landslides · Data: CSDI Portal, HKSAR Government</p>
+      <p>On 18 June 1972, a rainstorm caused two landslides that killed 71 people in Sau Mau Ping and 67 more on Po Shan Road. Four years later, hillsides at Sau Mau Ping slid again, killing 18 people.</p>
+      <p>In 1977, the Hong Kong government built the Geotechnical Engineering Office (GEO) to ensure the safety of hillslopes.</p>
+    </div>
+  </div>
 </section>
 
-<section class="part" id="hills">
-  <div class="txt">
-    <span class="no">01</span><h2>The Hills</h2>
-    <blockquote>“Hong Kong has a hilly terrain with limited flat lands.”<cite>40 years of landslip prevention</cite></blockquote>
-    <p>Each dot in the map below is one place where a hillside gave way. The government’s landslide record sorts every incident into one of two kinds: a <span class="c">man-made slope</span> or a <span class="t">natural hillside</span>.</p>
-    <p>Here is the whole record at once, split into five decades.</p>
+<section class="section" id="hills">
+  <div class="page">
+    <div class="prose">
+      <span class="no">01</span>
+      <h2>Hong Kong Is Built on Hills, and Hills Move</h2>
+      <p>Hong Kong is known as mountainous, with little flat land.</p>
+      <blockquote>
+        <p>“Hong Kong has a hilly terrain with limited flat lands.”</p>
+        <cite>Development Bureau blog, “40 years of landslip prevention”</cite>
+        <!-- TODO: add the full URL / date of the Development Bureau blog post (I have not invented one). -->
+      </blockquote>
+      <p>The government’s landslide record sorts every incident into one of two kinds: a <span class="c">man-made slope</span> or a <span class="t">natural hillside</span>.</p>
+      <!-- TODO: please check these plain-language definitions against the GEO's own wording. -->
+      <dl class="defs">
+        <div><i style="background:var(--clay)"></i><dt class="c">Man-made slope</dt><dd>A slope that people have cut, filled or built up, such as the bank beside a road or the ground behind a building.</dd></div>
+        <div><i style="background:var(--teal)"></i><dt class="t">Natural hillside</dt><dd>A hillside shaped by nature, not by construction.</dd></div>
+      </dl>
+      <p>We want to know whether man-made hillslopes or natural ones fail more frequently.</p>
+    </div>
+    <figure class="preview">
+      <h3>One slide in ten was on a natural hillside in the 1980s. By the 2020s it was one in four</h3>
+      <p class="fine">Share of each decade’s landslides, split by where they happened.</p>
+      <div class="pv-row"><span>1980s</span><div class="pv-bar" role="img" aria-label="1980s: 10% of slides on natural hillsides, the rest on man-made slopes"><i style="--p:10%"></i></div><output>10%</output></div>
+      <div class="pv-row"><span>2020s</span><div class="pv-bar" role="img" aria-label="2020s: 25% of slides on natural hillsides, the rest on man-made slopes"><i style="--p:25%"></i></div><output>25%</output></div>
+      <ul class="keyline"><li><i class="sw" style="background:var(--teal)"></i>Natural hillside</li><li><i class="sw" style="background:var(--clay)"></i>Man-made slope (the rest)</li></ul>
+    </figure>
+    <div class="prose"><p style="margin-top:var(--sp-4)">It is found that failures on natural hillsides make up around a quarter of all slides, and this ratio was about 1 in 10 in the past.</p></div>
   </div>
-  <div class="wide">
-    <figure>
-      <h3 class="fig-t">Natural-hillside slides grew from 10% to 25% of Hong Kong’s landslides</h3>
-      <div class="panel"><img src="img/all.webp" alt="Five maps of Hong Kong, one per decade from the 1980s to the 2020s, showing landslide locations. Brown dots are man-made slopes, teal dots are natural hillsides, dot size shows volume. Teal dots become more common over time." width="2392" height="780"></div>
+</section>
+
+<section class="section" id="shift">
+  <div class="page">
+    <div class="prose">
+      <span class="no">02</span>
+      <h2>Man-Made Slides Fell Faster, So Natural Hillsides Gained Share</h2>
+      <p>We split each decade’s total by its type, using the percentages to analyse how often each type failed.</p>
+    </div>
+    <figure class="figure" id="fig2">
+      <h3>Both kinds of slide fell after the 1990s, but man-made slides fell faster</h3>
+      <ul class="fig2-legend">
+        <li><i class="sw" style="background:var(--clay)"></i>Man-made slope</li>
+        <li><i class="sw" style="background:var(--teal)"></i>Natural hillside</li>
+      </ul>
+      <div class="fig2-block">
+        <div class="fig2-wrap" id="fig2wrap">
+          <svg class="fig2-svg" id="fig2svg" role="img" aria-label="Stacked bars of landslides per decade from the 1980s to the 2020s, split into man-made slopes and natural hillsides, beside the natural share of each decade: 10%, 13%, 26%, 22% and 25%. Totals are 1,471, 3,604, 2,665, 1,843 and 1,217. Natural counts are estimated from those rounded shares."></svg>
+          <div class="tip" id="fig2tip" role="tooltip"></div>
+        </div>
+        <div class="callout fig2-so" role="note">
+          <span class="callout__label">So what</span>
+          <p>Man-made slides fell much faster than natural ones after the 1990s, so natural hillsides take a bigger share of a shrinking total.</p>
+        </div>
+      </div>
+      <p class="fig2-note">Natural counts are estimated from the rounded percentages in Figure 1.</p>
+      <figcaption class="fine">Figure 2. *The 2020s are still in progress.</figcaption>
+      <div class="sr-only">
+        <table>
+          <caption>Landslides by decade, slope origin and natural share. Natural and man-made counts are estimated from rounded percentages.</caption>
+          <thead><tr><th>Decade</th><th>Man-made (approx.)</th><th>Natural (approx.)</th><th>Total</th><th>Natural share</th></tr></thead>
+          <tbody>
+            <tr><td>1980s</td><td>1,324</td><td>147</td><td>1,471</td><td>10%</td></tr>
+            <tr><td>1990s</td><td>3,135</td><td>469</td><td>3,604</td><td>13%</td></tr>
+            <tr><td>2000s</td><td>1,972</td><td>693</td><td>2,665</td><td>26%</td></tr>
+            <tr><td>2010s</td><td>1,438</td><td>405</td><td>1,843</td><td>22%</td></tr>
+            <tr><td>2020s*</td><td>913</td><td>304</td><td>1,217</td><td>25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <aside class="scale" aria-label="Lai Ping Road, 1997, volume as a cube">
+      <svg viewBox="0 0 240 190" width="220" height="174" aria-hidden="true">
+        <rect x="12" y="12" width="147.2" height="147.2" fill="none" stroke="var(--gold)" stroke-width="2"/>
+        <line x1="178" y1="12" x2="178" y2="172" stroke="var(--ink-mute)" stroke-width="1.5"/>
+        <line x1="172" y1="12" x2="184" y2="12" stroke="var(--ink-mute)" stroke-width="1.5"/>
+        <line x1="172" y1="172" x2="184" y2="172" stroke="var(--ink-mute)" stroke-width="1.5"/>
+        <text x="190" y="16" fill="var(--ink-mute)" font-size="11" font-family="system-ui,sans-serif">0 m</text>
+        <text x="190" y="176" fill="var(--ink-mute)" font-size="11" font-family="system-ui,sans-serif">50 m</text>
+      </svg>
+      <p><strong>Lai Ping Road, 1997: 100,000 m3 (a cube about 46 m on each side)</strong>A cube of that volume has an edge of about 46 m (the cube root of 100,000 is about 46.4).</p>
+    </aside>
+    <div class="prose" style="margin-top:var(--sp-4)">
+      <p>Both counts fell. Man-made slides drop from <!-- TODO exact count -->roughly 3,100 in the 1990s to <!-- TODO exact count -->roughly 900 so far in the 2020s, a fall of about 70%. Natural-hillside slides peak <!-- TODO exact count -->near 690 in the 2000s, then fell to <!-- TODO exact count -->around 300.</p>
+    </div>
+  </div>
+</section>
+
+<section class="decades" id="decades">
+  <div class="decades-track">
+    <div class="decades-sticky">
+      <div class="page decades-inner">
+        <header class="decades-head">
+          <span class="no">03</span>
+          <h2>Five Decades</h2>
+          <p class="decades-sub">Scroll through the five decades one at a time.</p>
+          <div class="decades-nav">
+            <p class="hint">Scroll to move through time</p>
+            <div class="ticks" id="ticks" role="group" aria-label="Choose a decade"></div>
+          </div>
+        </header>
+        <div class="decades-body">
+          <div class="decades-stage ink-map" id="stage">
+            <div class="layer" data-i="0"><img src="img/d0.webp?v=20261129a" alt="Map of 1980s landslides: 1,471 slides, about one in ten on natural hillsides. Brown dots dominate and teal dots are rare." width="449" height="780"></div>
+            <div class="layer" data-i="1"><img src="img/d1.webp?v=20261129a" alt="Map of 1990s landslides: 3,604 slides, 13% on natural hillsides. A large yellow dot marks Lai Ping Road, 1997." width="450" height="780"></div>
+            <div class="layer" data-i="2"><img src="img/d2.webp?v=20261129a" alt="Map of 2000s landslides: 2,665 slides, 26% on natural hillsides. Large teal dots cluster in the lower-left corner." width="450" height="780"></div>
+            <div class="layer" data-i="3"><img src="img/d3.webp?v=20261129a" alt="Map of 2010s landslides: 1,843 slides, 22% on natural hillsides." width="450" height="780"></div>
+            <div class="layer" data-i="4"><img src="img/d4.webp?v=20261129a" alt="Map of 2020s landslides: 1,217 slides so far, 25% on natural hillsides." width="450" height="780"></div>
+          </div>
+          <div class="decades-copy">
+            <div class="decade-texts">
+              <article class="decade-copy" data-i="0">
+                <h3>1980s: Natural hillsides are rare</h3>
+                <p>Of 1,471 slides, only about one in ten happened on a natural hillside. Brown dots blanket the map. Teal ones are rare.</p>
+              </article>
+              <article class="decade-copy" data-i="1">
+                <h3>1990s: The peak decade and the largest single slide</h3>
+                <p>There were 3,604 slides, more than double the 1980s. Natural hillsides are still a minority at 13%.</p>
+                <p>The yellow dot is Lai Ping Road, 1997, the largest landslide of all. Its volume was about 100,000 cubic metres.</p>
+              </article>
+              <article class="decade-copy" data-i="2">
+                <h3>2000s: The natural share doubles</h3>
+                <p>The total fell to 2,665 slides, but the natural share doubled to 26%. In the lower-left corner a cluster of large teal dots appears near Lantau Island.</p>
+                <!-- TODO: please confirm the source of the 7 June 2008 / "about 2,400" figure (not in the dataset; see "What the data cannot tell us"). -->
+                <p>A rainstorm on 7 June 2008 set off about 2,400 natural-terrain landslides on Lantau.</p>
+              </article>
+              <article class="decade-copy" data-i="3">
+                <h3>2010s: Counts halve and the share eases</h3>
+                <p>1,843 slides, about half the 1990s peak. The natural share eases to 22%.</p>
+              </article>
+              <article class="decade-copy" data-i="4">
+                <h3>2020s: One in four so far</h3>
+                <p>1,217 slides so far, 25% of them natural. The decade is not over, so the count will grow.</p>
+              </article>
+            </div>
+            <div class="readout" id="readout" aria-live="polite">
+              <span class="decade-label" id="rn">1980s</span>
+              <p class="count"><b id="rc">1,471</b> slides</p>
+              <div class="share"><div class="share-bar"><i id="rb"></i></div><span class="share-pct" id="rp">10%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="record">
+  <div class="page">
+    <div class="prose">
+      <span class="no">04</span>
+      <h2>The Whole Record: Teal Spreads Across the Map</h2>
+      <p>Now the full picture. Each dot in the map below is one place where a hillside gave way. Here is the whole record at once, split into five decades.</p>
+    </div>
+    <figure class="figure figure-showcase">
+      <h3>Natural-hillside slides grew from 10% to 25% of Hong Kong’s landslides</h3>
+      <div class="anno anno--t anno--b" style="--lane-t:9.5rem;--lane-b:10.5rem">
+       <div class="anno__box ink-map">
+        <img src="img/all.webp?v=20261129a" width="2392" height="780" loading="lazy"
+             alt="Five maps of Hong Kong, one per decade from the 1980s to the 2020s, showing landslide locations. Brown dots are man-made slopes, teal dots are natural hillsides, dot size shows volume. Panel headers read 10%, 13%, 26%, 22% and 25% natural. Teal dots become more common over time.">
+        <span class="ring ring--box" data-n="1" style="--x:6.2%;--y:.3%;--w:93.6%;--h:5.8%"></span>
+        <span class="lead-v lead-v--up" style="--x:6.8%;--y:.3%"></span>
+        <span class="ring" data-n="2" style="--x:36.3%;--y:41.5%"></span>
+        <span class="lead-v" style="--x:36.3%;--y:41.5%"></span>
+        <span class="ring ring--box" data-n="3" style="--x:81.4%;--y:71.5%;--w:5.6%;--h:12.5%"></span>
+        <span class="lead-v" style="--x:84.2%;--y:84%;--r:0px"></span>
+       </div>
+       <div class="anno__notes">
+        <div class="callout callout--up" style="--x:6.8%;--cw:420px" role="note">
+          <span class="callout__label"><span class="callout__n">1</span>So what</span>
+          <p>Read the panel headers from left to right: 10%, 13%, 26%, 22%, 25%. The teal share grows across the record, even though the total number of slides peaks in the 1990s and then falls.</p>
+        </div>
+        <div class="callout" style="--x:36.3%;--cw:230px" role="note">
+          <span class="callout__label"><span class="callout__n">2</span><span class="sw sw--gold"></span>So what</span>
+          <p>The gold dot is Lai Ping Road, 1997, the largest single slide. It is one slide among thousands. The pattern comes from the many dots.</p>
+        </div>
+        <div class="callout callout--end" style="--x:84.2%;--cw:240px" role="note">
+          <span class="callout__label"><span class="callout__n">3</span>So what</span>
+          <p>In the 2020s panel, large teal dots again cluster in the lower-left corner, as in the 2000s. The map shows where, not why.</p>
+        </div>
+       </div>
+      </div>
       <div class="legend">
-        <img src="img/legend.webp" alt="Dot size legend: larger dots mean larger landslide volume" width="308" height="262" style="width:180px">
+        <div class="ink-map"><img src="img/legend.webp?v=20261129a" alt="Dot size legend: larger dots mean larger landslide volume" width="308" height="262"></div>
         <ul>
           <li><i class="sw" style="background:var(--clay)"></i>Man-made slope</li>
           <li><i class="sw" style="background:var(--teal)"></i>Natural hillside</li>
           <li><i class="sw" style="background:var(--gold)"></i>Largest single slide (Lai Ping Road, 1997)</li>
         </ul>
       </div>
-      <figcaption class="fine">Figure 1. Each dot is one landslide. Position is longitude (horizontal) and latitude (vertical). Colour shows the type of slope, size shows volume, and each panel shows the decade’s total and the share on natural hillsides.</figcaption>
+      <figcaption class="fine">Figure 1. Each dot is one landslide. Position is longitude (horizontal) and latitude (vertical). Colour shows the type of slope, size shows volume, and each panel shows the decade’s total and the share on natural hillsides. <a class="zoom" href="img/all.webp?v=20261129a" target="_blank" rel="noopener">Open full-size image</a></figcaption>
     </figure>
-  </div>
-  <div class="txt" style="margin-top:2rem"><p>In the 1980s it is hard to find natural hillsides on map. By the 2020s they are everywhere.</p></div>
-</section>
-
-<section class="part" id="decades">
-  <div class="txt"><span class="no">02</span><h2>Five Decades</h2><p>Scroll through the five decades one at a time.</p></div>
-  <div class="wide"><div class="scrolly">
-    <div class="stage" aria-live="polite">
-      <div class="rail" id="rail"></div>
-      <div class="frame">
-        <img class="on" src="img/d0.webp" alt="Map of 1980s landslides" width="449" height="780">
-        <img src="img/d1.webp" alt="Map of 1990s landslides" width="449" height="780">
-        <img src="img/d2.webp" alt="Map of 2000s landslides" width="449" height="780">
-        <img src="img/d3.webp" alt="Map of 2010s landslides" width="449" height="780">
-        <img src="img/d4.webp" alt="Map of 2020s landslides" width="449" height="780">
-      </div>
-      <div class="readout"><b id="rn"></b><span id="rp"></span><div class="bar"><i id="rb"></i></div></div>
-    </div>
-    <div>
-      <article class="step on" data-i="0"><h3>The 1980s</h3>
-        <p>Of 1,471 slides, only about one in ten happened on a natural hillside. Brown dots blanket the map. Teal ones are rare.</p></article>
-      <article class="step" data-i="1"><h3>The 1990s</h3>
-        <p>There were 3,604 slides, more than double the 1980s. Natural hillsides are still a minority at 13%.</p>
-        <p>The yellow dot is Lai Ping Road, 1997. The largest-scale landslide among all. The volume was about 100,000 cubic metres</p></article>
-      <article class="step" data-i="2"><h3>The 2000s</h3>
-        <p>Total slides reduced to 2,665, but the natural share doubles to 26%. In the lower-left corner a cluster of large teal dots appears near to Lantau Island.</p>
-        <p>A rainstorm on 7 June 2008 set off about 2,400 natural-terrain landslides on Lantau.</p></article>
-      <article class="step" data-i="3"><h3>The 2010s</h3>
-        <p>1,843 slides, about half the 1990s peak. The natural share eases to 22%.</p></article>
-      <article class="step" data-i="4"><h3>The 2020s</h3>
-        <p>1,217 slides up to now, 25% of them are natural. The decade is not over, so the count will grow.</p></article>
-    </div>
-  </div></div>
-</section>
-
-<section class="part" id="shift">
-  <div class="txt">
-    <span class="no">03</span><h2>The Shift</h2>
-    <p>We split each decade’s total by its type, using the percentages to analysis the amount of their failure.</p>
-  </div>
-  <div class="wide"><figure>
-    <h3 class="fig-t">Both kinds of slide fell after the 1990s, but man-made slides fell faster</h3>
-    <div class="legend" style="margin:0 0 1rem"><ul style="display:flex;gap:28px"><li><i class="sw" style="background:var(--clay)"></i>Man-made slope</li><li><i class="sw" style="background:var(--teal)"></i>Natural hillside</li></ul></div>
-    <div class="panel"><img src="img/fig2.png" alt="Stacked bar chart of landslides per decade by slope origin" style="width:100%"></div>
-    <figcaption class="fine note">Figure 2. *The 2020s are still in progress.</figcaption>
-  </figure></div>
-  <div class="txt" style="margin-top:2rem">
-    <p>Both count reduced. Man-made slides drop from roughly 3,100 in the 1990s to roughly 900 so far in the 2020s, a fall of about 70%. Natural-hillside slides peak near 690 in the 2000s, then reduced to around 300.</p>
-    <h2 style="font-size:1.6rem;margin-top:1.6em">Three key findings</h2>
-    <div class="pts">
-      <p><strong>Natural hillsides are a growing share.</strong> From 10% in the 1980s to 25% in the 2020s, a 2.5-fold rise.</p>
-      <p><strong>The peak has passed.</strong> The 1990s recorded 3,604 slides. The 2010s recorded 1,843, about half.</p>
-      <p><strong>Lai Ping Road in 1997.</strong> At 100,000 cubic metres, is the largest landslide among more than ten thousand.</p>
+    <div class="prose" style="margin-top:var(--sp-4)">
+      <p>In the 1980s it is hard to find natural hillsides on the map. By the 2020s they are everywhere.</p>
     </div>
   </div>
 </section>
 
-<footer class="txt fine" style="padding:36px 22px 64px;margin-top:64px;border-top:1px solid var(--line)"></footer>
-  <p><b>Data:</b> CSDI Portal, HKSAR Government, “Location of Landslide Incidents”. Charts built in Tableau Public.</p>
+<section class="section" id="means">
+  <div class="page">
+    <div class="prose">
+      <h2>What This Means: Natural Hillsides Belong in the Safety Picture</h2>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card card--1">
+        <div class="card__n">01</div>
+        <p><strong>Natural hillsides are a growing share.</strong> From 10% in the 1980s to 25% in the 2020s, a 2.5-fold rise.</p>
+      </article>
+      <article class="card card--2">
+        <div class="card__n">02</div>
+        <p><strong>The peak has passed.</strong> The 1990s recorded 3,604 slides. The 2010s recorded 1,843, about half.</p>
+      </article>
+      <article class="card card--3">
+        <div class="card__n">03</div>
+        <p><strong>Lai Ping Road in 1997.</strong> At 100,000 cubic metres, is the largest landslide among more than ten thousand.</p>
+      </article>
+    </div>
+    <div class="prose">
+      <h3>What this means</h3>
+      <ol class="actions">
+        <li><!-- TODO: please verify this action before publishing. --><div><strong>Check official landslip warnings during heavy rain.</strong><p>The deadliest slides in this story, in 1972, and the 2008 Lantau slides were both set off by rainstorms.</p></div></li>
+        <li><!-- TODO: please verify this action before publishing. --><div><strong>Treat natural hillsides as part of slope-safety monitoring, not only built slopes.</strong><p>They now account for about one slide in four, up from about one in ten.</p></div></li>
+        <li><!-- TODO: please verify this action before publishing. --><div><strong>Read changes in share together with counts.</strong><p>A share can rise because one group fell faster. Here both counts fell, but man-made slides fell faster.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="blind">
+  <div class="page">
+    <div class="prose">
+      <h2>What the Data Cannot Tell Us</h2>
+      <ul class="limits">
+        <li><strong>It has no rainfall.</strong> We cannot say what triggered any slide, including the Lantau cluster. The 2008 rainstorm is context, not proof.</li>
+        <li><strong>A rising share can come from a falling total.</strong> Natural hillsides gained share partly because man-made slides fell faster. The share alone does not show that natural hillsides became more dangerous.</li>
+        <li><strong>The 2020s are incomplete.</strong> The decade is not over, so its count and its 25% share may still change.</li>
+        <li><strong>Natural-hillside slides may be under-recorded.</strong> Slides on natural hillsides may be less likely to be noticed or reported than slides on built slopes. The record also shows only <!-- TODO exact count -->near 690 natural slides for the whole 2000s, fewer than the <!-- TODO verify -->about 2,400 natural-terrain landslides quoted for one storm on Lantau in 2008, so it clearly does not capture every one.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="sources">
+  <div class="page">
+    <div class="prose">
+      <h2>Sources and Methods</h2>
+      <p>Data: CSDI Portal, HKSAR Government, “Location of Landslide Incidents”. Charts built in Tableau Public.</p>
+      <h3>Data</h3>
+      <!-- TODO: add the CSDI Portal dataset URL and the date you downloaded it (I have not invented a URL). -->
+      <p>CSDI Portal, HKSAR Government, “Location of Landslide Incidents”.</p>
+      <h3>Tools</h3>
+      <p>Charts built in Tableau Public.</p>
+      <h3>Methods note</h3>
+      <!-- TODO: confirm which date field in the dataset was used to assign each slide to a decade. -->
+      <p>Slides are counted per decade: the 1980s, 1990s, 2000s, 2010s and 2020s (so far). The natural share is the number of natural-hillside slides divided by all slides in that decade, shown as a whole-number percentage. Each slide is classed as either a man-made slope or a natural hillside. Dot size on the maps shows slide volume. The man-made counts of <!-- TODO exact count -->roughly 3,100 and <!-- TODO exact count -->roughly 900, and the natural counts <!-- TODO exact count -->near 690 and <!-- TODO exact count -->around 300, are approximate.</p>
+      <h3>Context sources</h3>
+      <!-- TODO: add full citation details (publisher, URL) for each of these three. -->
+      <ul>
+        <li>Geotechnical Engineering Office (GEO), press release, 2002.</li>
+        <li>Chan, 2007. “Challenges in Slope Engineering in Hong Kong”.</li>
+        <li>Malone, 1997. “Risk Management and Slope Safety in Hong Kong”.</li>
+      </ul>
+      <a class="back" href="#top">Back to the top</a>
+    </div>
+  </div>
 </footer>
 
 <script>
-const D=[{l:'1980s',n:1471,p:10},{l:'1990s',n:3604,p:13},{l:'2000s',n:2665,p:26},{l:'2010s',n:1843,p:22},{l:'2020s',n:1217,p:25}];
+(function(){
+'use strict';
+/* Single IIFE: no globals. All scroll work is batched in one rAF loop. */
+const mqReduce=matchMedia('(prefers-reduced-motion:reduce)');
+const $=id=>document.getElementById(id);
+const D=[
+  {l:'1980s',n:1471,p:10,nat:147,mm:1324,approx:true},
+  {l:'1990s',n:3604,p:13,nat:469,mm:3135,approx:true},
+  {l:'2000s',n:2665,p:26,nat:693,mm:1972,approx:true},
+  {l:'2010s',n:1843,p:22,nat:405,mm:1438,approx:true},
+  {l:'2020s',n:1217,p:25,nat:304,mm:913,approx:true}
+];
 const fmt=x=>x.toLocaleString('en-US');
-// scrolly
-const steps=[...document.querySelectorAll('.step')],imgs=[...document.querySelectorAll('.frame img')],rail=document.getElementById('rail');
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.l;
-  b.onclick=()=>steps[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});rail.appendChild(b)});
-function show(i){
-  imgs.forEach((m,k)=>m.classList.toggle('on',k===i));
-  steps.forEach((s,k)=>s.classList.toggle('on',k===i));
-  [...rail.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
-  rn.textContent=D[i].l;rp.textContent=fmt(D[i].n)+' slides, '+D[i].p+'% natural';rb.style.width=D[i].p+'%';
+const ease=t=>t*t*(3-2*t);
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,text){
+  const el=document.createElementNS(NS,tag);
+  for(const k in attrs) if(attrs[k]!=null) el.setAttribute(k,attrs[k]);
+  if(text!=null) el.textContent=text;
+  return el;
 }
-show(0);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
-steps.forEach(s=>io.observe(s));
+
+/* Opening: 16 irregular contour rings */
+(function drawContours(){
+  const svg=$('contours'); if(!svg) return;
+  svg.setAttribute('viewBox','0 0 100 100');
+  svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  const rings=16;
+  for(let i=1;i<=rings;i++){
+    const r=3+i*2.65, n=80, pts=[];
+    for(let j=0;j<n;j++){
+      const a=j/n*Math.PI*2;
+      const wob=1+0.07*Math.sin(a*3+i*0.7)+0.045*Math.sin(a*7+i);
+      pts.push((50+Math.cos(a)*r*wob*1.22)+' '+(50+Math.sin(a)*r*wob));
+    }
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d','M'+pts.join('L')+'Z');
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke','currentColor');
+    p.setAttribute('stroke-width','0.13');
+    svg.appendChild(p);
+  }
+})();
+
+/* Opening rain: paused off-screen and when the tab is hidden */
+(function rain(){
+  const c=$('rain'); if(!c || mqReduce.matches) return;
+  const ctx=c.getContext('2d');
+  let streaks=[], onScreen=false, raf=0;
+  function running(){ return onScreen && !document.hidden; }
+  function resize(){
+    const dpr=Math.min(2, devicePixelRatio||1);
+    const w=c.clientWidth, h=c.clientHeight;
+    if(!w||!h) return;
+    c.width=Math.round(w*dpr); c.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    streaks=Array.from({length:60}, function(){
+      return {
+        x:Math.random()*w, y:Math.random()*h,
+        len:12+Math.random()*18, spd:2+Math.random()*3.2,
+        a:0.06+Math.random()*0.04
+      };
+    });
+  }
+  function stop(){
+    cancelAnimationFrame(raf);
+    raf=0;
+    c.style.willChange='auto';
+  }
+  function frame(){
+    if(!running()){ stop(); return; }
+    const w=c.clientWidth, h=c.clientHeight;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='#efeae0';
+    ctx.lineWidth=1;
+    ctx.lineCap='round';
+    for(let i=0;i<streaks.length;i++){
+      const s=streaks[i];
+      ctx.globalAlpha=s.a;
+      ctx.beginPath();
+      ctx.moveTo(s.x,s.y);
+      ctx.lineTo(s.x+s.len*0.35, s.y+s.len);
+      ctx.stroke();
+      s.y+=s.spd; s.x+=s.spd*0.35;
+      if(s.y>h+24){ s.y=-24; s.x=Math.random()*w; }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function kick(){
+    if(!running() || raf) return;
+    c.style.willChange='contents';
+    frame();
+  }
+  const sticky=document.querySelector('.open__sticky');
+  new IntersectionObserver(function(es){
+    onScreen=es[0].isIntersecting;
+    if(onScreen) kick(); else stop();
+  }).observe(sticky);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stop(); else kick();
+  });
+  addEventListener('resize', resize);
+  resize();
+})();
+
+/* Figure 2: SVG bars, scroll-linked growth, tooltips */
+const figSvg=$('fig2svg'), figWrap=$('fig2wrap'), figTip=$('fig2tip'), figEl=$('fig2');
+let figBars=[], figOn=-1, figLock=false, figW=0;
+
+function fig2Progress(){
+  if(!figEl) return 0;
+  const r=figEl.getBoundingClientRect();
+  const start=innerHeight*0.88;
+  const span=Math.max(160, Math.min(innerHeight*0.5, r.height*0.7));
+  return Math.min(1, Math.max(0, (start-r.top)/span));
+}
+function bindFigRow(g,i){
+  g.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') showFigTip(i,false); });
+  g.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse' && !figLock) hideFigTip(); });
+  g.addEventListener('focus',()=>showFigTip(i,false));
+  g.addEventListener('blur',()=>{ if(!figLock) hideFigTip(); });
+  g.addEventListener('pointerup',e=>{
+    if(e.pointerType!=='touch') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(figOn===i && figLock) hideFigTip(); else showFigTip(i,true);
+  });
+}
+function showFigTip(i,lock){
+  figOn=i; figLock=!!lock;
+  figWrap.classList.add('is-hot');
+  figSvg.querySelectorAll('.fig2-row').forEach((g,k)=>g.classList.toggle('is-on',k===i));
+  const d=D[i];
+  const ap=d.approx?' approx.':'';
+  figTip.innerHTML='<b>'+d.l+(i===4?'*':'')+'</b>'
+    +'<span>Man-made: <em>'+fmt(d.mm)+ap+'</em></span>'
+    +'<span>Natural: <em>'+fmt(d.nat)+ap+'</em></span>'
+    +'<span>Total: <em>'+fmt(d.n)+'</em></span>'
+    +'<span>Natural share: <em>'+d.p+'%</em></span>';
+  figTip.classList.add('is-on');
+  placeFigTip(figSvg.querySelectorAll('.fig2-row')[i]);
+}
+function hideFigTip(){
+  figOn=-1; figLock=false;
+  figWrap.classList.remove('is-hot');
+  figSvg.querySelectorAll('.fig2-row').forEach(g=>g.classList.remove('is-on'));
+  figTip.classList.remove('is-on');
+}
+function placeFigTip(g){
+  if(!g) return;
+  const hit=g.querySelector('[data-grow="count"]')||g.querySelector('.hit')||g;
+  const r=hit.getBoundingClientRect();
+  const tw=figTip.offsetWidth, th=figTip.offsetHeight;
+  let x=r.right+8, y=r.top;
+  if(x+tw>innerWidth-8) x=r.left-tw-8;
+  if(x<8) x=8;
+  if(x+tw>innerWidth-8) x=Math.max(8, innerWidth-tw-8);
+  if(y+th>innerHeight-8) y=innerHeight-th-8;
+  if(y<8) y=8;
+  figTip.style.left=x+'px';
+  figTip.style.top=y+'px';
+}
+function drawFig2(){
+  if(!figSvg||!figWrap) return;
+  const cssW=figWrap.clientWidth||800;
+  figW=cssW;
+  while(figSvg.firstChild) figSvg.removeChild(figSvg.firstChild);
+  figBars=[];
+  const stacked=cssW<640;
+  const W=900, padL=78, padR=28, padT=10, padB=48;
+  const rowH=stacked?Math.max(48, Math.ceil(44*W/cssW)):48;
+  const barH=Math.round(rowH*0.46);
+  const n=D.length, countMax=4000, shareMax=0.32;
+  let countX0, countW, shareX0, shareW, shareY0, H;
+  if(stacked){
+    countX0=padL; countW=W-padL-padR;
+    shareX0=padL; shareW=W-padL-padR-52;
+    shareY0=padT+n*rowH+58;
+    H=shareY0+n*rowH+padB;
+  }else{
+    const gap=48, usable=W-padL-padR-gap;
+    countW=usable*0.64; shareW=usable*0.36-48;
+    countX0=padL; shareX0=padL+countW+gap;
+    shareY0=padT;
+    H=padT+n*rowH+padB;
+  }
+  figSvg.setAttribute('viewBox','0 0 '+W+' '+H);
+
+  const countBottom=padT+n*rowH, shareBottom=shareY0+n*rowH;
+  [0,1000,2000,3000,4000].forEach(v=>{
+    const x=countX0+(v/countMax)*countW;
+    figSvg.appendChild(svgEl('line',{class:'grid',x1:x,x2:x,y1:padT,y2:countBottom}));
+    figSvg.appendChild(svgEl('text',{class:'tick',x:x,y:countBottom+16,'text-anchor':'middle'}, v===0?'0':(v/1000)+'K'));
+  });
+  figSvg.appendChild(svgEl('text',{class:'axis-title',x:countX0+countW/2,y:countBottom+34,'text-anchor':'middle'},'Number of landslides'));
+  figSvg.appendChild(svgEl('text',{class:'axis-title',x:shareX0+shareW/2,y:shareBottom+34,'text-anchor':'middle'},'Natural share'));
+
+  D.forEach((d,i)=>{
+    const yC=padT+i*rowH+(rowH-barH)/2;
+    const yS=shareY0+i*rowH+(rowH-barH)/2;
+    const g=svgEl('g',{
+      class:'fig2-row', tabindex:'0', role:'group', focusable:'true',
+      'data-decade':d.l, 'data-total':String(d.n), 'data-mm':String(d.mm),
+      'data-nat':String(d.nat), 'data-share':String(d.p)
+    });
+    const ap=d.approx?' Approximate counts.':'';
+    g.setAttribute('aria-label', d.l+(i===4?' (still in progress)':'')+': '+fmt(d.mm)+' man-made, '+fmt(d.nat)+' natural, total '+fmt(d.n)+', natural share '+d.p+'%.'+ap);
+
+    g.appendChild(svgEl('rect',{class:'hit',x:0,y:padT+i*rowH,width:W,height:rowH}));
+    if(stacked) g.appendChild(svgEl('rect',{class:'hit',x:0,y:shareY0+i*rowH,width:W,height:rowH}));
+
+    const lab=d.l+(i===4?'*':'');
+    g.appendChild(svgEl('text',{class:'ylab',x:padL-10,y:yC+barH/2+4,'text-anchor':'end'},lab));
+    if(stacked) g.appendChild(svgEl('text',{class:'ylab',x:padL-10,y:yS+barH/2+4,'text-anchor':'end'},lab));
+
+    const mmW=d.mm/countMax*countW, natW=d.nat/countMax*countW;
+    const countGrow=svgEl('g',{'data-grow':'count'});
+    countGrow.appendChild(svgEl('rect',{x:0,y:0,width:mmW,height:barH,fill:'var(--clay)'}));
+    countGrow.appendChild(svgEl('rect',{x:mmW,y:0,width:natW,height:barH,fill:'var(--teal)'}));
+    const countOuter=svgEl('g');
+    countOuter.setAttribute('transform','translate('+countX0+' '+yC+')');
+    countOuter.appendChild(countGrow);
+    g.appendChild(countOuter);
+
+    const shW=(d.p/100)/shareMax*shareW;
+    const shareGrow=svgEl('g',{'data-grow':'share'});
+    shareGrow.appendChild(svgEl('rect',{x:0,y:0,width:shW,height:barH,fill:'var(--teal)'}));
+    const shareOuter=svgEl('g');
+    shareOuter.setAttribute('transform','translate('+shareX0+' '+yS+')');
+    shareOuter.appendChild(shareGrow);
+    g.appendChild(shareOuter);
+
+    const labEl=svgEl('text',{class:'share-lab','data-share-label':d.p+'%',x:shareX0+shW+8,y:yS+barH/2+4}, d.p+'%');
+    g.appendChild(labEl);
+
+    if(i===2){
+      const mid=yC+barH/2, tipX=countX0+mmW+natW+8;
+      g.appendChild(svgEl('line',{class:'grid',x1:countX0+mmW+natW,y1:mid,x2:tipX,y2:mid}));
+      const anno=svgEl('text',{class:'anno-peak',x:tipX+4,y:mid-2});
+      anno.appendChild(svgEl('tspan',{x:tipX+4,dy:0},'Natural slides'));
+      anno.appendChild(svgEl('tspan',{x:tipX+4,dy:12},'peak here'));
+      g.appendChild(anno);
+    }
+
+    figSvg.appendChild(g);
+    figBars.push({countGrow,shareGrow,labEl,i});
+    bindFigRow(g,i);
+  });
+  applyFig2(mqReduce.matches?1:fig2Progress());
+}
+function applyFig2(p){
+  if(!figBars.length) return;
+  if(mqReduce.matches) p=1;
+  figBars.forEach(b=>{
+    const tC=ease(Math.min(1, Math.max(0, (p-b.i*0.07)/0.52)));
+    const tS=ease(Math.min(1, Math.max(0, (p-b.i*0.07-0.16)/0.52)));
+    b.countGrow.setAttribute('transform','scale('+tC+' 1)');
+    b.shareGrow.setAttribute('transform','scale('+tS+' 1)');
+    b.labEl.setAttribute('opacity', String(tS));
+  });
+  if(figOn>=0){
+    const g=figSvg.querySelectorAll('.fig2-row')[figOn];
+    const hit=g && g.querySelector('.hit');
+    const r=hit && hit.getBoundingClientRect();
+    if(!r || r.bottom<8 || r.top>innerHeight-8) hideFigTip();
+    else placeFigTip(g);
+  }
+}
+function applyCards(r){
+  const el=$('cards'); if(!el) return;
+  if(mqReduce.matches){ el.style.setProperty('--c','1'); return; }
+  if(!r) return;
+  const start=innerHeight*0.92, span=innerHeight*0.32;
+  const p=Math.min(1, Math.max(0, (start-r.top)/span));
+  el.style.setProperty('--c', p.toFixed(3));
+}
+document.addEventListener('pointerup',e=>{
+  if(!figLock) return;
+  if(figWrap && figWrap.contains(e.target)) return;
+  hideFigTip();
+});
+if(figWrap){
+  new ResizeObserver(()=>{
+    const w=figWrap.clientWidth;
+    if(Math.abs(w-figW)<2) return;
+    drawFig2();
+  }).observe(figWrap);
+  drawFig2();
+}
+
+/* Pinned five-decade scene */
+const nav=document.querySelector('.nav');
+const track=document.querySelector('.decades-track');
+const layers=[...document.querySelectorAll('.layer')];
+const copies=[...document.querySelectorAll('.decade-copy')];
+const ticks=$('ticks'),rn=$('rn'),rc=$('rc'),rp=$('rp'),rb=$('rb'),readout=$('readout');
+let lastTick=-1;
+
+function decadeProgress(){
+  const range=Math.max(1, track.offsetHeight-innerHeight);
+  const top=track.getBoundingClientRect().top+scrollY;
+  return Math.min(1, Math.max(0, (scrollY-top)/range));
+}
+function decadeScrollTop(i){
+  const range=Math.max(1, track.offsetHeight-innerHeight);
+  const top=track.getBoundingClientRect().top+scrollY;
+  return top+(i/4)*range;
+}
+D.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.setAttribute('aria-label','Go to the '+d.l);
+  b.addEventListener('click',()=>{
+    scrollTo({top:decadeScrollTop(i),behavior:mqReduce.matches?'auto':'smooth'});
+  });
+  ticks.appendChild(b);
+});
+
+function applyDecades(p){
+  let pos=p*4;
+  const reduce=mqReduce.matches;
+  if(reduce) pos=Math.round(pos);
+  const near=Math.abs(pos-Math.round(pos))<0.002;
+  if(near) pos=Math.round(pos);
+
+  layers.forEach((el,i)=>{
+    const o=reduce?(i===pos?1:0):Math.max(0,1-Math.abs(pos-i));
+    el.style.opacity=String(o);
+  });
+  copies.forEach((el,i)=>{
+    const dist=pos-i;
+    const o=reduce?(i===pos?1:0):Math.max(0,1-Math.abs(dist));
+    el.style.opacity=String(o);
+    el.style.transform=reduce?'none':'translateY('+(dist*8).toFixed(2)+'px)';
+  });
+
+  /* Reduced motion: snap to decade totals, never interpolate the counter */
+  let n,pct,lab;
+  if(reduce || near || pos===0 || pos===4){
+    const i=Math.round(pos);
+    n=D[i].n; pct=D[i].p; lab=D[i].l;
+  }else{
+    const i0=Math.floor(pos), i1=Math.min(4,i0+1), t=ease(pos-i0);
+    n=D[i0].n+(D[i1].n-D[i0].n)*t;
+    pct=D[i0].p+(D[i1].p-D[i0].p)*t;
+    lab=D[pos-i0<0.5?i0:i1].l;
+  }
+  rn.textContent=lab;
+  rc.textContent=fmt(Math.round(n));
+  rp.textContent=Math.round(pct)+'%';
+  rb.style.width=pct+'%';
+
+  const active=Math.round(pos);
+  if(active!==lastTick){
+    lastTick=active;
+    [...ticks.children].forEach((b,i)=>{
+      if(i===active) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+    });
+    readout.setAttribute('aria-label', D[active].l+', '+fmt(D[active].n)+' slides, '+D[active].p+'% natural');
+  }
+}
+
+/* Hero fade, scroll spy, progress: one passive listener, one rAF */
+const open=document.querySelector('.open');
+const links=[...document.querySelectorAll('.nav a.link')];
+const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
+const pbar=$('pbar'),navScroller=document.querySelector('.nav .page');
+const cardsEl=$('cards');
+let ticking=false,lastSpy=-2;
+
+function heroProgress(){
+  if(mqReduce.matches) return 1;
+  const range=Math.max(1, open.offsetHeight-innerHeight);
+  return Math.min(1, Math.max(0, -open.getBoundingClientRect().top/range));
+}
+function applyHero(p){
+  open.style.setProperty('--title-o', (1-p).toFixed(3));
+  open.style.setProperty('--title-y', (-24*p).toFixed(2)+'px');
+  open.style.setProperty('--fx', p.toFixed(3));
+  open.style.setProperty('--cue', p>0.05?'0':'1');
+  if(p>=0.99) nav.classList.add('is-on'); else nav.classList.remove('is-on');
+}
+
+new IntersectionObserver(function(es){
+  const on=es[0].isIntersecting;
+  layers.forEach(el=>{ el.style.willChange=on?'opacity':'auto'; });
+  copies.forEach(el=>{ el.style.willChange=on?'opacity, transform':'auto'; });
+}).observe(track);
+
+function update(){
+  ticking=false;
+  const reduce=mqReduce.matches;
+  /* Read */
+  const hp=reduce?1:heroProgress();
+  const dp=decadeProgress();
+  const fp=fig2Progress();
+  const cardsRect=cardsEl?cardsEl.getBoundingClientRect():null;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const rest=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  const line=innerHeight*.35;
+  const tops=targets.map(t=>t?t.getBoundingClientRect().top:Infinity);
+  const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+  const navWide=navScroller.scrollWidth>navScroller.clientWidth;
+  /* Write */
+  if(!reduce) applyHero(hp);
+  applyDecades(dp);
+  applyFig2(fp);
+  applyCards(cardsRect);
+  pbar.style.setProperty('--rest',((1-rest)*100).toFixed(2)+'%');
+
+  let idx=-1;
+  tops.forEach((top,k)=>{ if(top<=line) idx=k; });
+  if(atEnd) idx=targets.length-1;
+  if(idx!==lastSpy){
+    lastSpy=idx;
+    links.forEach((a,k)=>{ if(k===idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    const a=links[idx];
+    if(a&&navWide){
+      navScroller.scrollTo({left:a.offsetLeft-navScroller.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'});
+    }
+  }
+}
+function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll,{passive:true});
+if(mqReduce.matches) nav.classList.add('is-on');
+update();
+})();
 </script>
 </body>
 </html>
